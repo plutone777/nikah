@@ -23,10 +23,11 @@
 
 /* ---------- Theme Variables ---------- */
 :root {
-    /* Original theme */
     --maroon: #3a0d0d;
     --maroon-deep: #2a0808;
-    --sand: #b9b19f;
+
+    /* Soft silver */
+    --sand: #b8b1aa;
     --ink: #38100d;
 
     --bg: linear-gradient(
@@ -36,16 +37,16 @@
         #170505 100%
     );
 
-    --glow: rgba(185, 177, 159, .13);
-    --spark-glow: rgba(201, 183, 150, .3);
+    --glow: rgba(184, 177, 170, .13);
+    --spark-glow: rgba(184, 177, 170, .25);
     --dot: rgba(0, 0, 0, .3);
+
     --panel-bg: var(--sand);
     --panel-border: rgba(56, 16, 13, .45);
-    --soft-border: rgba(185, 177, 159, .5);
+    --soft-border: rgba(184, 177, 170, .45);
     --button-bg: var(--ink);
     --button-text: var(--sand);
 
-    /* Fonts */
     --script: 'Take Me To Tuscany', cursive;
     --serif: 'Cormorant Garamond', Georgia, serif;
     --sans: 'Jost', system-ui, sans-serif;
@@ -801,9 +802,9 @@ body::after {
 .panel {
     background: linear-gradient(
         145deg,
-        #d0c6b1 0%,
-        #b9b19f 45%,
-        #a99d88 100%
+        #c5beb6 0%,
+        #b8b1aa 50%,
+        #a49b93 100%
     );
 
     color: var(--ink);
@@ -879,26 +880,39 @@ body::after {
 }
 
 /* ---------- Countdown ---------- */
+
 .countdown {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
+    flex-wrap: wrap;
 }
 
 .unit {
-    border: 1px dotted var(--soft-border);
-    border-radius: 18px;
-    padding: 16px 4px 12px;
-    background: rgba(20,2,2,.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
 }
 
 .unit b {
-    display: block;
+    width: 68px;
+    height: 68px;
+    border: 1px solid var(--soft-border);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-family: var(--serif);
     font-style: italic;
     font-weight: 600;
-    font-size: clamp(2rem, 10vw, 2.8rem);
+    font-size: 1.65rem;
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
@@ -921,9 +935,9 @@ body::after {
 
 .unit small {
     display: block;
-    margin-top: 8px;
-    font-size: .6rem;
-    letter-spacing: .2em;
+    margin-top: 0;
+    font-size: .65rem;
+    letter-spacing: .12em;
     text-transform: uppercase;
     opacity: .7;
 }
@@ -942,6 +956,23 @@ body::after {
 
 .is-over .married {
     display: block;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .countdown {
+        gap: 14px;
+    }
+
+    .unit b {
+        width: 58px;
+        height: 58px;
+        font-size: 1.4rem;
+    }
+
+    .unit small {
+        font-size: .58rem;
+    }
 }
 
 /* ---------- Action Buttons ---------- */
@@ -1083,4 +1114,92 @@ button:focus,
 a:focus,
 .btn:focus {
     outline: none;
+}
+
+/* ---------- Dress Code ---------- */
+.dress-code {
+    padding: 17px 0 23px;
+}
+
+.dress-content {
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.dress-content .eyebrow {
+    margin-bottom: 25px;
+}
+
+.dress-colours {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    flex-wrap: wrap;
+}
+
+.dress-colour {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--sans);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sand);
+}
+
+.colour-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.colour-dot.burgundy {
+    background: #662c37;
+}
+
+.colour-dot.grey {
+    background: #aeb0b9;
+}
+
+.colour-dot.black {
+    background: #111111;
+    border: 1px solid #444444;
+}
+
+@media (max-width: 480px) {
+    .dress-colours {
+        gap: 18px;
+    }
+
+    .dress-colour {
+        font-size: .62rem;
+        gap: 7px;
+    }
+
+    .colour-dot {
+        width: 9px;
+        height: 9px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dress-content.reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Countdown & Dress Code Headings ---------- */
+#countdownBox .eyebrow,
+.dress-content .eyebrow {
+    font-family: 'Dolfleur', serif;
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
 }
