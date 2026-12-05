@@ -23,70 +23,51 @@
 
 /* ---------- Theme Variables ---------- */
 :root {
-    --maroon: #3a0d0d;
-    --maroon-deep: #2a0808;
+    /* Main colours */
+    --sand: #ffffff;          /* soft ivory-white */
+    --ink: #170B0D;            /* deep wine-black */
 
-    /* Soft silver */
-    --sand: #b8b1aa;
-    --ink: #38100d;
+/* --bg: linear-gradient(
+    145deg,
+    #19080b 0%,
+    #120609 20%,
+    #0b0406 45%,
+    #050203 75%,
+    #000000 100%
+); */
 
-    --bg: linear-gradient(
-        160deg,
-        #3a0d0d 0%,
-        #2c0a0a 50%,
-        #170505 100%
-    );
+--bg: #000000;
 
-    --glow: rgba(184, 177, 170, .13);
-    --spark-glow: rgba(184, 177, 170, .25);
-    --dot: rgba(0, 0, 0, .3);
+    /* Glow and decorative details */
+    --glow: rgba(141, 141, 141, 0.389);
+    --spark-glow: rgba(142, 42, 65, .32);
+    --dot: rgba(210, 190, 190, .16);
 
-    --panel-bg: var(--sand);
-    --panel-border: rgba(56, 16, 13, .45);
-    --soft-border: rgba(184, 177, 170, .45);
-    --button-bg: var(--ink);
-    --button-text: var(--sand);
+    /* Lace frame */
+    --frame-color: #000000;     /* rich burgundy */
+    --frame-ink: #ffffff;       /* soft white text */
+    --frame-accent: #ecefed;    /* wine red names and ampersand */
+    --frame-glow: #d4d4d4;
 
+    /* Panels */
+    --panel-bg: #131d65;
+    --panel-border: rgba(92, 24, 43, .45);
+    --soft-border: rgba(220, 205, 205, .35);
+
+    /* Buttons */
+    --button-bg: #64182D;
+    --button-text: #ffffff;
+
+    /* Fonts */
     --script: 'Take Me To Tuscany', cursive;
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Jost', system-ui, sans-serif;
+    --serif: 'EB Garamond', Georgia, serif;
+    --display: 'Bodoni Moda', 'Didot', Georgia, serif;
+    --sans: 'Montserrat', system-ui, sans-serif;
     --halfre: 'Halfre', serif;
     --dofleur: 'Dofleur', serif;
     --arabic: 'Amiri', 'Aref Ruqaa', serif;
 
     --ease: cubic-bezier(.22,.7,.2,1);
-}
-
-/* ---------- Burgundy and Black Theme ---------- */
-body.theme-black {
-    --maroon: #4a101c;
-    --maroon-deep: #26070e;
-
-    /* Black text */
-    --sand: #080505;
-    --ink: #080505;
-
-    /* Rich burgundy background */
-    --bg: radial-gradient(
-        ellipse at center,
-        #641c2b 0%,
-        #4a101c 65%,
-        #26070e 100%
-    );
-
-    /* Dark details */
-    --glow: rgba(0, 0, 0, .2);
-    --spark-glow: rgba(0, 0, 0, .35);
-    --dot: rgba(0, 0, 0, .7);
-
-    /* Panels */
-    --panel-bg: #b9a99a;
-    --panel-border: rgba(0, 0, 0, .55);
-    --soft-border: rgba(0, 0, 0, .4);
-
-    /* Buttons */
-    --button-bg: #080505;
-    --button-text: #a65a66;
 }
 
 /* ---------- Global ---------- */
@@ -110,6 +91,9 @@ body {
     min-height: 100vh;
     transition: background 1s ease, color 1s ease;
     isolation: isolate;
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .js:not(.opened) body {
@@ -142,14 +126,14 @@ body {
     transition: border-color .5s, color .5s, background .5s;
 }
 
-.theme-dot {
+/* .theme-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--sand);
     box-shadow: 0 0 7px var(--spark-glow);
     transition: background .5s, box-shadow .5s;
-}
+} */
 
 .theme-toggle:hover {
     background: rgba(0, 0, 0, .35);
@@ -225,10 +209,20 @@ body {
     z-index: 0;
     pointer-events: none;
 
-    background-image: radial-gradient(
-        var(--dot) 1px,
-        transparent 1.5px
-    );
+    /* background-image:
+        radial-gradient(
+            ellipse at center,
+            var(--dot) 0%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at center,
+            var(--dot) 0%,
+            transparent 65%
+        ); */
+
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
 
     background-size: 9px 9px;
 
@@ -339,12 +333,30 @@ body {
     z-index: 2;
 }
 
+.initial-a,
+.initial-m,
+.initial-amp {
+    animation: initialGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes initialGlow {
+    from {
+        text-shadow: 0 0 2px rgba(255, 255, 255, 0.15);
+    }
+    to {
+        text-shadow:
+            0 0 4px rgba(255, 255, 255, 0.5),
+            0 0 12px rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(255, 255, 255, 0.15);
+    }
+}
+
 /* Cover subtitle */
 .cover-subtitle {
-    font-family: var(--halfre);
-    font-size: .75rem;
+    font-family: var(--dofleur);
+    font-size: .53rem;
     letter-spacing: .12em;
-    margin-top: 28px;
+    margin-top: 29px;
     color: var(--sand);
 
     opacity: 0;
@@ -428,18 +440,20 @@ body {
     position: absolute;
     width: 1px;
     height: 1px;
-    opacity: 50%;
-    border-radius: 50%;
+    border-radius: 30%;
     background: var(--sand);
-    box-shadow: 0 0 4px 2px var(--spark-glow);
+    box-shadow:
+        0 0 2px 1px var(--spark-glow),
+        0 0 5px 2px rgba(210, 210, 220, .18),
+        0 0 9px 3px rgba(210, 210, 220, .08);
     pointer-events: none;
     animation: sparkle 4s ease-in-out infinite;
 }
 
 @keyframes sparkle {
     0%, 100% {
-        opacity: .1;
-        transform: scale(.5);
+        opacity: .3;
+        transform: scale(.7);
     }
 
     50% {
@@ -477,20 +491,21 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 32px;
+    padding: 20px 12px;
     overflow: hidden;
 }
 
 .hero-inner {
+    /* This box is exactly the size of the lace frame (593 x 923),
+       so everything inside is positioned in % of the frame. */
     position: relative;
     z-index: 1;
-    width: 100%;
-    max-width: 440px;
-    height: 100%;
-    min-height: 0;
-    padding: 0 20px;
+    width: min(94vw, calc((100svh - 40px) * 593 / 923), 560px);
+    aspect-ratio: 593 / 923;
     margin: auto;
     text-align: center;
+    color: var(--frame-ink);
+    container-type: inline-size;   /* lets text scale with the frame (cqw) */
 }
 
 /* ---------- Page-wide dot texture ---------- */
@@ -501,10 +516,10 @@ body::after {
     pointer-events: none;
     z-index: -1;
 
-    background-image: radial-gradient(
+    /* background-image: radial-gradient(
         var(--dot) 1px,
         transparent 1.5px
-    );
+    ); */
 
     background-size: 9px 9px;
 
@@ -526,12 +541,12 @@ body::after {
 /* Bismillah */
 .bismillah {
     position: absolute;
-    top: 9%;
+    top: 12.5%;
     left: 0;
     right: 0;
     text-align: center;
     font-family: 'Aref Ruqaa', serif;
-    font-size: 1.3rem;
+    font-size: 4.6cqw;
     line-height: 1.5;
     direction: rtl;
 }
@@ -539,10 +554,18 @@ body::after {
 /* Invitation message */
 .hero .eyebrow {
     position: absolute;
-    top: 22%;
-    left: 0;
-    right: 0;
+    top: 21%;
+    left: 15%;
+    right: 15%;
     text-align: center;
+    font-size: 3.3cqw;
+}
+
+.hero .frame {
+    width: 100%;
+    height: 100%;
+    transform: scaleY(1.15);
+    transform-origin: center;
 }
 
 /* Couple's names */
@@ -553,8 +576,9 @@ body::after {
     translate: -50% -50%;
     font-family: var(--script);
     font-weight: 400;
-    line-height: .9;
-    font-size: clamp(3.8rem, 21vw, 6.5rem);
+    line-height: 1;
+    font-size: 19cqw;
+    color: var(--frame-accent);
     margin: 0;
     text-align: center;
     display: flex;
@@ -567,19 +591,19 @@ body::after {
 }
 
 .names .amp {
-    font-size: .80em;
+    font-size: .90em;
     line-height: 1;
-    margin: -.18em 0;
+    margin: -.12em 0;
     position: relative;
-    left: .65em;
-    top: .13em;
+    left: .55em;
+    top: 0.12em;
     z-index: 2;
 }
 
 /* Date */
 .date {
     position: absolute;
-    bottom: 12%;
+    bottom: 13%;
     left: 0;
     right: 0;
     display: flex;
@@ -591,15 +615,17 @@ body::after {
 
 .date-main {
     font-family: var(--dofleur);
-    font-size: .7rem;
+    font-size: 2.8cqw;
     letter-spacing: .08em;
+    transform: translateY(10px);
 }
 
 .date-extra {
     font-family: var(--halfre);
-    font-size: .75rem;
+    font-size: 3.3cqw;
     letter-spacing: .04em;
     line-height: 1.5;
+    transform: translateY(10px);
 }
 
 .date-extra + .date-extra {
@@ -607,7 +633,7 @@ body::after {
 }
 
 /* Soft breathing glow behind the names */
-.hero::before {
+/* .hero::before {
     content: "";
     position: absolute;
     width: 120vmin;
@@ -632,18 +658,23 @@ body::after {
         transform: scale(1.08);
         opacity: 1;
     }
-}
+} */
 
-/* ---------- Flowing Curly Border ---------- */
+/* ---------- Lace Frame ---------- */
 .frame {
     position: absolute;
-    inset: -15px;
-    width: calc(100% + 30px);
-    height: calc(100% + 30px);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;               
     pointer-events: none;
+    overflow: visible;
+    /* stroke: #787878;
+    stroke-width: 0.3px; */
+
+    filter: drop-shadow(0 0 2px #787878);
 
     opacity: 0;
-    filter: blur(.35px);
     animation: frameIn 2s var(--ease) .3s forwards;
     animation-play-state: paused;
 }
@@ -652,42 +683,74 @@ body::after {
     animation-play-state: running;
 }
 
-.frame-border {
-    fill: none;
-    stroke: var(--sand);
-    stroke-width: 1.6;
-    stroke-opacity: .85;
+.frame-lace {
+    fill: var(--frame-color);
+    shape-rendering: auto;
+    stroke: #787878;
+    stroke-width: 0.5px;
     stroke-linejoin: round;
     stroke-linecap: round;
-    stroke-dasharray: 1 0;
 }
 
-.frame::after {
+/* .hero-inner::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -12% -10%;
+    z-index: -1;
     pointer-events: none;
-    filter: blur(5px);
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 35%,
+        rgba(0, 0, 0, .3) 65%,
+        rgba(0, 0, 0, .6) 80%
+    );
+} */
+
+ /* .glow {
+    fill: rgba(230, 230, 235, .15);
+    opacity: .12;
+    filter: blur(8px);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: laceGlow 9s ease-in-out infinite alternate;
+} 
+
+.glow.g2 { animation-duration: 12s; animation-delay: -4s; }
+.glow.g3 { animation-duration: 15s; animation-delay: -8s; }  */
+
+@keyframes laceGlow {
+    0% {
+        opacity: .12;
+        transform: translate(-45px, -30px) scale(.85);
+    }
+    50% {
+        opacity: .5;
+    }
+    100% {
+        opacity: .22;
+        transform: translate(45px, 35px) scale(1.2);
+    }
 }
 
 @keyframes frameIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 /* ---------- Scroll Hint ---------- */
 .scroll-hint {
     position: absolute;
-    right: 7%;
-    bottom: 28px;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+    pointer-events: none;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     color: var(--sand);
     font-family: var(--halfre);
     font-size: .65rem;
@@ -698,9 +761,13 @@ body::after {
 }
 
 .scroll-hint.visible {
-    opacity: .65;
+    opacity: .7;
     visibility: visible;
-    animation: arrowPulse 3s ease-in-out infinite;
+}
+
+.scroll-hint .scroll-arrow {
+    font-size: .9rem;
+    animation: arrowPulse 2.4s ease-in-out infinite;
 }
 
 @keyframes arrowPulse {
@@ -736,6 +803,12 @@ body::after {
         opacity: .7;
         transform: scale(1.4);
     }
+}
+
+/* Sparkles sit on both black and white; keep them subtle */
+.hero .spark {
+    mix-blend-mode: screen;
+    z-index: 2;
 }
 
 /* ---------- Entrance Animations ---------- */
@@ -798,37 +871,72 @@ body::after {
     margin-top: 14px;
 }
 
-/* ---------- Invitation Panel ---------- */
-.panel {
-    background: linear-gradient(
-        145deg,
-        #c5beb6 0%,
-        #b8b1aa 50%,
-        #a49b93 100%
-    );
-
-    color: var(--ink);
-    border-radius: 28px;
-    padding: 44px 24px;
-    position: relative;
-
-    border: 1px solid rgba(255, 245, 225, .18);
-
-    box-shadow:
-        0 22px 50px rgba(0, 0, 0, .35),
-        inset 0 1px 0 rgba(255, 255, 255, .25),
-        inset 0 -1px 0 rgba(56, 16, 13, .12);
-
-    transition: background .6s ease, color .6s ease;
+/* ---------- Lace Doily Cards (Nikah, Venue, Duas) ---------- */
+/* The doily is drawn by script.js-free inline code in index.html at the
+   card's exact size, using the same shapes as lace-doily.svg (scallops,
+   snowflakes, holes, tinted centre). Change the colours here. */
+:root {
+    --lace-r: 17px;              /* scallop size (half a scallop's width) */
+    --lace-color: #ffffff;       /* lace paper */
+    --lace-panel: #ffffff;       /* centre panel */
+    --lace-ink: #1a1a1a;         /* text on the card */
 }
 
-.panel::before {
-    content: "";
+.panel,
+.dua {
+    position: relative;
+    isolation: isolate;
+    color: var(--lace-ink);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: calc(var(--lace-r) * 2.45 + 16px) calc(var(--lace-r) * 2.45 + 10px);
+}
+
+/* Duas: soft rose lace with deep burgundy text */
+.dua {
+    --lace-color: #ffffff;
+    --lace-panel: #ffffff;
+    --lace-ink: #1a1a1a;
+}
+
+/* Fallback before the lace is drawn */
+.panel:not(.has-lace),
+.dua:not(.has-lace) {
+    background: var(--lace-panel);
+    border-radius: 6px;
+}
+
+.doily {
     position: absolute;
-    inset: 9px;
-    border: 1.5px dotted var(--panel-border);
-    border-radius: 20px;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
+}
+
+.doily svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* filter: drop-shadow(0 0 1.5px #adadad); */
+    /* filter:
+        drop-shadow(0 0 2px rgba(0, 0, 0, 0.25)) */
+        /* drop-shadow(0 0 8px rgba(180, 180, 185, .16))
+        drop-shadow(0 0 18px rgba(180, 180, 185, .08))
+        drop-shadow(0 20px 34px rgba(0, 0, 0, .5)); */
+}
+
+/* cards sit a touch wider on phones so the lace has room */
+.block .wrap > .panel,
+.block .wrap > .dua {
+    margin-left: -6px;
+    margin-right: -6px;
+}
+
+.panel h2 {
+    margin-top: 2px;
 }
 
 .panel h2 {
@@ -839,6 +947,10 @@ body::after {
 }
 
 /* ---------- Date Display ---------- */
+.panel .orn {
+    margin: 14px auto 18px;
+}
+
 .bigdate {
     display: flex;
     align-items: center;
@@ -848,9 +960,9 @@ body::after {
 }
 
 .bigdate .n {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-style: italic;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 5.6rem;
     line-height: 1;
 }
@@ -863,6 +975,7 @@ body::after {
     line-height: 1.3;
     padding-left: 0;
     border-left: 1px solid var(--panel-border);
+    padding: 4px 0;
 }
 
 .bigdate .date-text {
@@ -872,11 +985,17 @@ body::after {
 
 /* ---------- Venue ---------- */
 .venue {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-style: italic;
-    font-weight: 600;
-    font-size: 1.6rem;
+    font-weight: 400;
+    font-size: 1.5rem;
     line-height: 1.3;
+}
+
+.venue-sub {
+    margin-top: 8px;
+    letter-spacing: .14em;
+    opacity: .65;
 }
 
 /* ---------- Countdown ---------- */
@@ -909,7 +1028,7 @@ body::after {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-style: italic;
     font-weight: 600;
     font-size: 1.65rem;
@@ -960,6 +1079,18 @@ body::after {
 
 /* Mobile */
 @media (max-width: 480px) {
+    :root {
+        --lace-r: 15.5px;
+    }
+
+    .bigdate .n {
+        font-size: 4.6rem;
+    }
+
+    .panel h2 {
+        font-size: 2.4rem;
+    }
+
     .countdown {
         gap: 14px;
     }
@@ -985,9 +1116,11 @@ body::after {
 
 .btn {
     appearance: none;
-    border: 1.5px solid var(--ink);
-    background: var(--button-bg);
-    color: var(--button-text);
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid var(--lace-ink, var(--ink));
+    background: var(--lace-ink, var(--button-bg));
+    color: var(--lace-color, var(--button-text));
     font: 500 .76rem var(--sans);
     letter-spacing: .18em;
     text-transform: uppercase;
@@ -1000,7 +1133,21 @@ body::after {
 
 .btn.ghost {
     background: transparent;
-    color: var(--ink);
+    color: var(--lace-ink, var(--ink));
+}
+
+/* soft shine that sweeps across a button on hover */
+.btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform .9s var(--ease);
+}
+
+.btn:hover::after {
+    transform: translateX(120%);
 }
 
 .btn:hover {
@@ -1012,8 +1159,8 @@ body::after {
 }
 
 .btn.ghost:hover {
-    background: var(--ink);
-    color: var(--button-text);
+    background: var(--lace-ink, var(--ink));
+    color: var(--lace-color, #fff);
 }
 
 .btn:focus-visible,
@@ -1022,17 +1169,55 @@ body::after {
     outline-offset: 3px;
 }
 
+/* ---------- Section Title ---------- */
+.section-title {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
 /* ---------- Dua ---------- */
 .dua {
-    border: 1px dotted var(--soft-border);
-    border-radius: 24px;
-    padding: 30px 20px;
-    background: rgba(20,2,2,.25);
-    margin-top: 18px;
+    margin-top: 34px;
 }
 
 .dua .arabic {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
+    line-height: 2;
+}
+
+.dua .trans {
+    font-size: 1.1rem;
+    opacity: 1;
+}
+
+.dua .cite,
+.panel .cite {
+    opacity: .6;
+}
+
+.panel .eyebrow {
+    letter-spacing: .14em;
+}
+
+.panel .orn,
+.dua .orn {
+    color: var(--lace-ink);
+    opacity: .7;
+}
+
+.dua .arabic {
+    color: #1a1a1a;
+}
+
+.dua .trans {
+    font-family: var(--serif);
+}
+
+.dua .orn {
+    margin: 12px auto;
 }
 
 /* ---------- Footer ---------- */
@@ -1056,9 +1241,8 @@ footer .script {
 /* ---------- Scroll Reveals ---------- */
 .reveal {
     opacity: 0;
-    transform: translateY(32px) scale(.985);
-    transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
-    will-change: transform, opacity;
+    transform: translateY(26px);
+    transition: opacity 1s var(--ease), transform 1.2s var(--ease);
 }
 
 .reveal.in {
@@ -1066,11 +1250,69 @@ footer .script {
     transform: none;
 }
 
+/* Cards: the lace unfolds first, then the contents float in one by one */
+.reveal .doily {
+    opacity: 0;
+    transform: scale(.94);
+    transition: opacity 1s var(--ease), transform 1.4s var(--ease);
+}
+
+.reveal.in .doily {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal.has-lace > :not(.doily) {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .8s var(--ease), transform .9s var(--ease);
+    transition-delay: calc(var(--i, 0) * 110ms + 300ms);
+}
+
+.reveal.has-lace.in > :not(.doily) {
+    opacity: 1;
+    transform: none;
+}
+
+/* the little star in each ornament turns into place */
+.reveal .orn svg {
+    transform: rotate(-90deg) scale(.6);
+    transition: transform 1.2s var(--ease) .5s;
+}
+
+.reveal.in .orn svg,
+.reveal .reveal.in .orn svg {
+    transform: none;
+}
+
+.reveal .orn::before,
+.reveal .orn::after {
+    transform: scaleX(0);
+    transition: transform 1.1s var(--ease) .55s;
+}
+
+.reveal .orn::before { transform-origin: right; }
+.reveal .orn::after  { transform-origin: left; }
+
+.reveal.in .orn::before,
+.reveal.in .orn::after {
+    transform: scaleX(1);
+}
+
 /* ---------- Desktop ---------- */
 @media (min-width: 700px) {
+    :root {
+        --lace-r: 19px;
+    }
+
     .actions {
-        flex-direction: row;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .actions .btn {
+        width: 100%;
+        max-width: 300px;
     }
 
     .hero-inner,
@@ -1094,6 +1336,11 @@ footer .script {
 
     .rise,
     .reveal,
+    .reveal .doily,
+    .reveal.has-lace > :not(.doily),
+    .reveal .orn svg,
+    .reveal .orn::before,
+    .reveal .orn::after,
     .frame {
         opacity: 1;
         transform: none;
@@ -1116,88 +1363,9 @@ a:focus,
     outline: none;
 }
 
-/* ---------- Dress Code ---------- */
-.dress-code {
-    padding: 17px 0 23px;
-}
-
-.dress-content {
-    text-align: center;
-    width: 100%;
-    max-width: 650px;
-    margin: 0 auto;
-}
-
-.dress-content .eyebrow {
-    margin-bottom: 25px;
-}
-
-.dress-colours {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 38px;
-    flex-wrap: wrap;
-}
-
-.dress-colour {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-family: var(--sans);
-    font-size: .7rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--sand);
-}
-
-.colour-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.colour-dot.burgundy {
-    background: #662c37;
-}
-
-.colour-dot.grey {
-    background: #aeb0b9;
-}
-
-.colour-dot.black {
-    background: #111111;
-    border: 1px solid #444444;
-}
-
-@media (max-width: 480px) {
-    .dress-colours {
-        gap: 18px;
-    }
-
-    .dress-colour {
-        font-size: .62rem;
-        gap: 7px;
-    }
-
-    .colour-dot {
-        width: 9px;
-        height: 9px;
-    }
-}
-
-@media (max-width: 768px) {
-    .dress-content.reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* ---------- Countdown & Dress Code Headings ---------- */
-#countdownBox .eyebrow,
-.dress-content .eyebrow {
-    font-family: 'Dolfleur', serif;
+/* ---------- Countdown Headings ---------- */
+#countdownBox .eyebrow {
+    font-family: var(--dofleur);
     font-size: 1rem;
     font-weight: normal;
     letter-spacing: normal;

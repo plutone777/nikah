@@ -54,15 +54,15 @@
       const mono = document.querySelector('.cover .mono');
 
       if (mono) {
-          for (let i = 0; i < 12; i++) {
+          for (let i = 0; i < 8; i++) {
               const s = document.createElement('i');
               s.className = 'spark';
 
               s.style.cssText = `
-                  left: ${Math.random() * 130 - 15}%;
-                  top: ${Math.random() * 130 - 15}%;
+                  left: ${15 + Math.random() * 70}%;
+                  top: ${10 + Math.random() * 80}%;
                   animation-delay: ${Math.random() * 5}s;
-                  animation-duration: ${3 + Math.random() * 4}s;
+                  animation-duration: ${4 + Math.random() * 4}s;
               `;
 
               mono.appendChild(s);
