@@ -11,7 +11,7 @@
 
     <meta
       name="description"
-      content="We request your duas and presence at our wedding. 22 December 2026, 4:30 PM, K. Male'."
+      content="We request your duas and presence at our Nikah Ceremony. 22 December 2026, 4:30 PM, K. Male'."
     />
     <meta name="theme-color" content="#000000" />
 
@@ -20,14 +20,24 @@
     <meta property="og:title" content="Abyan &amp; Mayan · Nikah Invitation" />
     <meta
       property="og:description"
-      content="We request your duas and presence at our Wedding. 22 December 2026, 4:30 PM, K. Male'."
+      content="We request your duas and presence at our Nikah Ceremony. 22 December 2026, 4:30 PM, K. Male'."
     />
 
     <!-- Add your invitation image after uploading it -->
-    <!--
-    <meta property="og:image" content="https://YOUR-SITE.pages.dev/invitation.png">
-    <meta name="twitter:card" content="summary_large_image">
-    -->
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abyan &amp; Mayan" />
+    <meta property="og:title" content="Abyan &amp; Mayan · Nikah Invitation" />
+    <meta property="og:description" content="Tuesday, 22 December 2026 · 4:30 PM · H. Veheli, K. Male'. We request your duas and presence." />
+    <meta property="og:url" content="https://abyan-mayan-wedding.site/" />
+    <meta property="og:image" content="https://abyan-mayan-wedding.site/preview.jpg" />
+    <meta property="og:image:secure_url" content="https://abyan-mayan-wedding.site/preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abyan &amp; Mayan Nikah invitation" />
+    <meta name="twitter:card" content="summary_large_image" />
+   
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,13 +47,10 @@
       rel="stylesheet"
     />
 
-    <!-- Prevent flash before custom styling loads -->
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
+    <!-- Not deferred on purpose: it adds the "js" class straight away so the
+         invite doesn't flash before the cover shows. The rest waits for the page. -->
+    <script src="script.js"></script>
   </head>
 
   <body>
@@ -79,7 +86,7 @@
           <span class="initial-m">M</span>
         </div>
 
-        <p class="cover-subtitle">THE WEDDING OF ABYAN &amp; MAYAN</p>
+        <p class="cover-subtitle">THE NIKAH CEREMONY OF ABYAN &amp; MAYAN</p>
 
         <button class="open" id="openBtn" type="button">
           <span>OPEN INVITATION</span>
@@ -131,7 +138,7 @@
 
         <p class="eyebrow rise" style="--i: 1">
           We request your presence<br />
-          at our Wedding
+          at our Nikah Ceremony
         </p>
 
         <h1 class="names" aria-label="Abyan and Mayan">
@@ -146,7 +153,7 @@
 
         <div class="date rise" style="--i: 3">
           <span class="date-main">22 DECEMBER 2026</span>
-          <span class="date-extra">15:00</span>
+          <span class="date-extra">4:30 PM</span>
           <span class="date-extra">H. VEHELI, KINBIGAS MAGU</span>
         </div>
       </div>
@@ -268,7 +275,7 @@
               </svg>
             </div>
 
-            <p class="venue">9th floor, H. Veheli</p>
+            <p class="venue">10th floor, H. Veheli</p>
 
             <div class="actions">
               <a
@@ -349,336 +356,5 @@
         </p>
     </footer>
     
-    <!-- ============ PAGE INTERACTIONS ============ -->
-    <script>
-      (() => {
-        "use strict";
-
-        const root = document.documentElement;
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        /* ---------- Cover: Tap to Open ---------- */
-
-        const hint = document.querySelector(".scroll-hint");
-
-        const open = () => {
-          root.classList.add("opened");
-          scrollTo(0, 0);
-          setTimeout(() => {
-            if (scrollY < 40) hint.classList.add("visible");
-          }, 2200);
-        };
-
-        /* ---------- Scroll Hint: hide once guests start scrolling ---------- */
-
-        addEventListener(
-          "scroll",
-          () => hint.classList.toggle("visible", scrollY < 40 && root.classList.contains("opened")),
-          { passive: true },
-        );
-
-        document.getElementById("openBtn").addEventListener("click", open);
-
-        document.getElementById("cover").addEventListener("click", (e) => {
-          if (e.target.id === "cover") open();
-        });
-
-        /* ---------- Twinkling Sparkles ---------- */
-
-        if (!reduce) {
-          const hero = document.getElementById("hero");
-
-          for (let i = 0; i < 16; i++) {
-            const s = document.createElement("i");
-
-            s.className = "spark";
-
-            s.style.cssText = `
-                            left:${6 + Math.random() * 88}%;
-                            top:${6 + Math.random() * 88}%;
-                            animation-delay:${Math.random() * 5}s;
-                            animation-duration:${4 + Math.random() * 4}s;
-                        `;
-
-            hero.appendChild(s);
-          }
-        }
-
-        /* ---------- Countdown ---------- */
-
-        /*
-               Maldives time is UTC+5 with no daylight saving.
-               22 December 2026, 4:30 PM Maldives time.
-            */
-
-        const TARGET = new Date("2026-12-22T16:30:00+05:00").getTime();
-
-        const box = document.getElementById("countdownBox");
-
-        const pad = (n) => String(n).padStart(2, "0");
-
-        const set = (id, v) => {
-          const el = document.getElementById(id);
-
-          if (el.textContent !== v) {
-            el.textContent = v;
-
-            if (!reduce) {
-              el.classList.remove("pop");
-              void el.offsetWidth;
-              el.classList.add("pop");
-            }
-          }
-        };
-
-        function tick() {
-          const diff = TARGET - Date.now();
-
-          if (diff <= 0) {
-            box.classList.add("is-over");
-            clearInterval(timer);
-            return;
-          }
-
-          const t = Math.floor(diff / 1000);
-
-          set("d", pad(Math.floor(t / 86400)));
-          set("h", pad(Math.floor((t % 86400) / 3600)));
-          set("m", pad(Math.floor((t % 3600) / 60)));
-          set("s", pad(t % 60));
-        }
-
-        const timer = setInterval(tick, 1000);
-
-        tick();
-
-        /* ---------- Lace Doily Cards ----------
-           Draws the doily (same shapes as lace-doily.svg) behind each
-           card at its exact size, so it fits any amount of text. */
-
-        let doilyCount = 0;
-
-        function doilySVG(w, h, R0, lace, panel) {
-          const id = "doily" + doilyCount++;
-          const f = (v) => +v.toFixed(1);
-          const m = R0 * 1.2;                         // lace overhang
-          const NX = Math.max(3, Math.round((w - 2 * m) / (2 * R0)));
-          const NY = Math.max(3, Math.round((h - 2 * m) / (2 * R0)));
-          const X0 = m, Y0 = m, X1 = w - m, Y1 = h - m;
-          const R = (X1 - X0) / (2 * NX), RY = (Y1 - Y0) / (2 * NY);
-
-          const C = [];
-          for (let i = 0; i < NX; i++) C.push([X0 + R * (2 * i + 1), Y0, 0, -1, R]);
-          for (let i = 0; i < NY; i++) C.push([X1, Y0 + RY * (2 * i + 1), 1, 0, RY]);
-          for (let i = 0; i < NX; i++) C.push([X1 - R * (2 * i + 1), Y1, 0, 1, R]);
-          for (let i = 0; i < NY; i++) C.push([X0, Y1 - RY * (2 * i + 1), -1, 0, RY]);
-
-          let edge = "";
-          const holes = [];
-          const circ = (x, y, r) => holes.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`);
-          const flake = (x, y, s) => {
-            for (let i = 0; i < 6; i++) {
-              const a = i * 60 + 90, ar = (a * Math.PI) / 180;
-              const px = x + Math.cos(ar) * s * 0.55, py = y + Math.sin(ar) * s * 0.55;
-              holes.push(`<ellipse cx="${f(px)}" cy="${f(py)}" rx="${f(s * 0.42)}" ry="${f(s * 0.16)}" transform="rotate(${a} ${f(px)} ${f(py)})"/>`);
-              const b = ar + Math.PI / 6;
-              circ(x + Math.cos(b) * s * 1.05, y + Math.sin(b) * s * 1.05, s * 0.11);
-            }
-          };
-
-          C.forEach(([cx, cy, nx, ny, r], k) => {
-            const tx = -ny, ty = nx;
-            const a = [cx - tx * r, cy - ty * r];
-            edge += (k ? "L" : "M") + f(a[0]) + " " + f(a[1]);
-            let prev = a;
-            for (let j = 1; j <= 5; j++) {
-              const t = (Math.PI * j) / 5;
-              const px = cx - tx * r * Math.cos(t) + nx * r * 0.9 * Math.sin(t);
-              const py = cy - ty * r * Math.cos(t) + ny * r * 0.9 * Math.sin(t);
-              const seg = Math.hypot(px - prev[0], py - prev[1]) / 2;
-              edge += `A${f(seg)} ${f(seg)} 0 0 1 ${f(px)} ${f(py)}`;
-              prev = [px, py];
-            }
-            flake(cx + nx * r * 0.15, cy + ny * r * 0.15, r * 0.62);
-            circ(cx + tx * r - nx * r * 0.55, cy + ty * r - ny * r * 0.55, r * 0.1);
-          });
-          edge += "Z";
-
-          const corners = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]];
-          const cornerFill = corners.map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(R * 0.9)}"/>`).join("");
-          corners.forEach(([x, y]) => circ(x, y, R * 0.16));
-
-          const P = R * 0.727, hr = R * 0.079;
-          for (let i = 0; i <= NX * 2; i++) {
-            const x = X0 + P + ((X1 - X0 - 2 * P) * i) / (NX * 2);
-            circ(x, Y0 + R * 0.95, hr);
-            circ(x, Y1 - R * 0.95, hr);
-          }
-          for (let i = 1; i < NY * 2; i++) {
-            const y = Y0 + P + ((Y1 - Y0 - 2 * P) * i) / (NY * 2);
-            circ(X0 + RY * 0.95, y, hr);
-            circ(X1 - RY * 0.95, y, hr);
-          }
-
-          const inset = R * 1.25;
-          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w)} ${f(h)}" aria-hidden="true">
-            <defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${f(w)}" height="${f(h)}">
-              <path d="${edge}" fill="#fff"/><g fill="#fff">${cornerFill}</g><g fill="#000">${holes.join("")}</g>
-            </mask></defs>
-            <rect width="${f(w)}" height="${f(h)}" fill="${lace}" mask="url(#${id})"/>
-            <rect x="${f(X0 + inset)}" y="${f(Y0 + inset)}" width="${f(X1 - X0 - 2 * inset)}" height="${f(Y1 - Y0 - 2 * inset)}" fill="${panel}"/>
-          </svg>`;
-        }
-
-        const cards = document.querySelectorAll(".panel, .dua");
-
-        cards.forEach((card) => {
-          const layer = document.createElement("div");
-          layer.className = "doily";
-          card.prepend(layer);
-          card.classList.add("has-lace");
-          [...card.children].forEach((el, i) => el.style.setProperty("--i", i));
-
-          let last = "";
-          const draw = () => {
-            const w = Math.round(card.offsetWidth), h = Math.round(card.offsetHeight);
-            const cs = getComputedStyle(card);
-            const R = parseFloat(cs.getPropertyValue("--lace-r")) || 17;
-            const key = [w, h, R].join();
-            if (key === last || !w) return;
-            last = key;
-            layer.innerHTML = doilySVG(
-              w, h, R,
-              cs.getPropertyValue("--lace-color").trim() || "#f4f2ef",
-              cs.getPropertyValue("--lace-panel").trim() || "#efede9",
-            );
-          };
-
-          draw();
-          if ("ResizeObserver" in window) new ResizeObserver(draw).observe(card);
-          else addEventListener("resize", draw);
-          if (document.fonts) document.fonts.ready.then(draw);
-        });
-
-        /* ---------- Scroll-triggered Reveals ---------- */
-
-        const items = document.querySelectorAll(".reveal");
-
-        if ("IntersectionObserver" in window) {
-          const io = new IntersectionObserver(
-            (es) => {
-              es.forEach((e) => {
-                if (e.isIntersecting) {
-                  e.target.classList.add("in");
-
-                  io.unobserve(e.target);
-                }
-              });
-            },
-            {
-              threshold: 0.12,
-              rootMargin: "0px 0px -6% 0px",
-            },
-          );
-
-          items.forEach((i) => io.observe(i));
-        } else {
-          items.forEach((i) => i.classList.add("in"));
-        }
-
-        /* ---------- Copy Address ---------- */
-
-        const ADDRESS = "10th floor, H. Veheli, K. Male'";
-
-        const copyBtn = document.getElementById("copyBtn");
-
-        let reset;
-
-        async function copy(text) {
-          if (navigator.clipboard && isSecureContext) {
-            return navigator.clipboard.writeText(text);
-          }
-
-          const ta = document.createElement("textarea");
-
-          ta.value = text;
-
-          ta.style.cssText = "position:fixed;opacity:0";
-
-          document.body.appendChild(ta);
-
-          ta.select();
-
-          document.execCommand("copy");
-
-          ta.remove();
-        }
-
-        copyBtn.addEventListener("click", async () => {
-          try {
-            await copy(ADDRESS);
-
-            copyBtn.textContent = "Copied!";
-          } catch {
-            copyBtn.textContent = "Press & hold to copy";
-          }
-
-          clearTimeout(reset);
-
-          reset = setTimeout(() => {
-            copyBtn.textContent = "Copy Address";
-          }, 1800);
-        });
-
-        /* ---------- Add to Calendar (.ics) ---------- */
-
-        /*
-               4:30 PM Maldives time = 11:30 AM UTC.
-               Event duration: 2 hours.
-            */
-
-        document.getElementById("calBtn").addEventListener("click", () => {
-          const ics = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Nikah Invitation//EN",
-
-            "BEGIN:VEVENT",
-
-            "UID:nikah-abyan-mayan-20261222@invitation",
-
-            "DTSTAMP:20261203T000000Z",
-
-            "DTSTART:20261222T113000Z",
-            "DTEND:20261222T133000Z",
-
-            "SUMMARY:Nikah of Abyan & Mayan",
-
-            "LOCATION:10th floor\\, H. Veheli\\, K. Male'",
-
-            "URL:https://maps.app.goo.gl/FKVHL5oHULEjba6J9",
-
-            "END:VEVENT",
-            "END:VCALENDAR",
-          ].join("\r\n");
-
-          const a = document.createElement("a");
-
-          a.href = URL.createObjectURL(
-            new Blob([ics], {
-              type: "text/calendar",
-            }),
-          );
-
-          a.download = "abyan-and-mayan-nikah.ics";
-
-          document.body.appendChild(a);
-
-          a.click();
-
-          a.remove();
-        });
-      })();
-    </script>
   </body>
 </html>
