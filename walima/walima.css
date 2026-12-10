@@ -1,0 +1,302 @@
+/* =========================================================
+   Walima-only styles (loaded after the shared /style.css).
+   Nothing here affects the Nikah page.
+   ========================================================= */
+
+/* ---------- Separate seating (venue card) ---------- */
+.seating {
+    margin-top: 22px;
+}
+
+.seating .eyebrow {
+    letter-spacing: .14em;
+    opacity: .75;
+}
+
+.seating-rows {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.seat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 10px;
+}
+
+.seat + .seat {
+    border-left: 1px solid rgba(26, 26, 26, .25);
+}
+
+.seat-who {
+    font-family: var(--script);
+    font-size: 1.9rem;
+    line-height: 1.1;
+}
+
+.seat-where {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    opacity: .8;
+}
+
+/* ---------- Dress code ---------- */
+.swatches {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 6px;
+}
+
+.swatches span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 1px solid rgba(26, 26, 26, .35);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.dress-note {
+    margin-top: 14px;
+    letter-spacing: .14em;
+    opacity: .75;
+}
+
+/* ---------- RSVP form ---------- */
+.rsvp-form {
+    margin-top: 18px;
+    text-align: left;
+}
+
+.field {
+    display: block;
+    border: 0;
+    margin: 0 0 18px;
+    padding: 0;
+    min-width: 0;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    font-family: var(--halfre);
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+
+.field-label em {
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: .02em;
+    opacity: .7;
+}
+
+.rsvp-form input[type="text"],
+.rsvp-form input[type="tel"],
+.rsvp-form textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(26, 26, 26, .35);
+    border-radius: 0;
+    background: transparent;
+    color: var(--lace-ink);
+    font-family: var(--serif);
+    font-size: 1.15rem;      /* 16px+ stops iPhones zooming in */
+    padding: 6px 2px;
+    resize: none;
+    transition: border-color .3s;
+}
+
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+    outline: none;
+    border-bottom-color: var(--lace-ink);
+}
+
+.rsvp-form .invalid {
+    border-bottom-color: #8e2a41 !important;
+}
+
+/* Accept / decline pills */
+.choice {
+    display: flex;
+    gap: 10px;
+}
+
+.choice label {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice span {
+    display: block;
+    text-align: center;
+    padding: 12px 8px;
+    border: 1.5px solid var(--lace-ink);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: background .3s, color .3s;
+}
+
+.choice input:checked + span {
+    background: var(--lace-ink);
+    color: var(--lace-color);
+}
+
+.choice input:focus-visible + span {
+    outline: 2px solid var(--lace-ink);
+    outline-offset: 3px;
+}
+
+/* Adults / children counters */
+.counts {
+    display: flex;
+    gap: 16px;
+}
+
+.counts .field {
+    flex: 1;
+}
+
+.counts[hidden] {
+    display: none;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(26, 26, 26, .35);
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.stepper button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--lace-ink);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.stepper button:active {
+    background: rgba(26, 26, 26, .08);
+}
+
+.stepper input {
+    width: 2.6em;
+    border: 0;
+    background: transparent;
+    color: var(--lace-ink);
+    text-align: center;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.4rem;
+    -moz-appearance: textfield;
+}
+
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rsvp-error {
+    min-height: 1.2em;
+    margin: -6px 0 4px;
+    color: #8e2a41;
+    font-family: var(--serif);
+    font-style: italic;
+    text-align: center;
+}
+
+.rsvp-form .actions {
+    margin-top: 6px;
+    align-items: stretch;
+}
+
+.rsvp-form .btn[disabled] {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* After sending */
+.rsvp-done {
+    margin-top: 10px;
+}
+
+.rsvp-thanks {
+    font-family: var(--script);
+    font-size: 2.4rem;
+    line-height: 1.2;
+}
+
+.rsvp-done .trans {
+    font-size: 1.05rem;
+    opacity: .85;
+}
+
+.rsvp-done [hidden] {
+    display: none;
+}
+
+@media (min-width: 700px) {
+    .rsvp-form .actions {
+        align-items: center;
+    }
+}
+
+/* ---------- RSVP: Attending → headcount → WhatsApp event ---------- */
+.rsvp-count[hidden],
+.rsvp-confirmed[hidden],
+#rsvpStart[hidden] {
+    display: none;
+}
+
+.rsvp-count .counts {
+    margin-top: 6px;
+    text-align: left;
+}
+
+.rsvp-count .actions {
+    margin-top: 22px;
+}
+
+.rsvp-confirmed .actions {
+    margin-top: 18px;
+}
+
+.rsvp-count .btn[hidden],
+.rsvp-confirmed .btn[hidden] {
+    display: none;
+}
+
+.rsvp-error {
+    margin: 12px 0 0;
+}
+
+.rsvp-error:empty {
+    display: none;
+}
