@@ -300,3 +300,201 @@
 .rsvp-error:empty {
     display: none;
 }
+
+:root {
+    --bg: linear-gradient(180deg, #400e19 0%, #2a0911 55%, #170509 100%);
+
+    --sand: #ede3e3;                       /* page text */
+    --frame-color: #ede3e3;                /* lace frame: black */
+    --frame-ink: #000000;                  /* text inside the frame */
+    --frame-accent: #500d0d;               /* names and ampersand */
+
+    --glow: rgba(255, 255, 255, .22);      /* soft light behind cover initials */
+    --spark-glow: rgba(255, 255, 255, .45);/* sparkles: white, not pink */
+    --soft-border: rgba(255, 255, 255, .55);/* countdown circles, cover button */
+    --panel-border: rgba(0, 0, 0, .35);    /* line in the date card */
+
+    --lace-color: #ede3e3;                 /* doilies: white lace */
+    --lace-panel: #ede3e3;
+    --lace-ink: #000000;                   /* text on doilies: black */
+}
+
+html {
+    background: #4a0f1d;
+}
+
+.frame-lace {
+    stroke: #ede3e3;
+}
+
+.frame {
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6));
+}
+
+.dua {
+    --lace-color: #ffffff;
+    --lace-panel: #ffffff;
+    --lace-ink: #000000;
+}
+
+.dua .arabic {
+    color: #000000;
+}
+
+.doily svg {
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .35));
+}
+
+.seat + .seat {
+    border-left-color: rgba(0, 0, 0, .25);
+}
+
+.palette {
+    padding-top: 24px;
+}
+
+.palette .section-title {
+    color: var(--sand);
+}
+
+.palette .orn {
+    color: var(--sand);
+}
+
+.palette-swatches {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 26px 0 8px;
+}
+
+.swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.swatch span {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 1px solid rgba(255, 255, 255, .45);
+    box-shadow:
+        0 0 0 5px transparent,
+        0 0 0 6px rgba(255, 255, 255, .18);
+}
+
+.swatch small {
+    font-family: var(--halfre);
+    font-size: .62rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+
+.palette-note {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    opacity: .8;
+}
+
+/* ---------- RSVP: dark reply card with a thin double border ---------- */
+.rsvp-card {
+    /* flip the card colours so buttons and counters turn light-on-dark */
+    --lace-ink: #f2f2f2;
+    --lace-color: #0b0b0b;
+
+    position: relative;
+    margin: 0 4px;
+    padding: 44px 26px 38px;
+    color: var(--lace-ink);
+    background: #0b0b0b;
+    border: 1px solid rgba(255, 255, 255, .45);
+}
+
+.rsvp-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    pointer-events: none;
+}
+
+.rsvp-kicker {
+    letter-spacing: .3em;
+    opacity: .6;
+    margin-bottom: 4px;
+}
+
+.rsvp-card .section-title {
+    margin-bottom: 0;
+}
+
+.rsvp-card .orn {
+    margin: 14px auto 22px;
+}
+
+.rsvp-card .stepper {
+    border-color: rgba(255, 255, 255, .35);
+}
+
+.rsvp-card .stepper button:active {
+    background: rgba(255, 255, 255, .1);
+}
+
+.rsvp-card .rsvp-error {
+    color: #e3a3b1;
+}
+
+/* ---------- Floating background sparkles ---------- */
+.background-sparks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+html.opened .background-sparks {
+    opacity: 1;
+}
+
+.bg-spark {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    box-shadow:
+        0 0 4px 1px rgba(255, 255, 255, .5),
+        0 0 10px 2px rgba(255, 255, 255, .2);
+
+    animation: backgroundFloat 10s ease-in-out infinite;
+}
+
+@keyframes backgroundFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(.7);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: .55;
+    }
+
+    50% {
+        transform: translate(var(--drift-x), var(--drift-y)) scale(1.2);
+        opacity: .8;
+    }
+
+    75% {
+        opacity: .3;
+    }
+}
