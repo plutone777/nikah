@@ -305,7 +305,7 @@
     --bg: linear-gradient(180deg, #400e19 0%, #2a0911 55%, #170509 100%);
 
     --sand: #ede3e3;                       /* page text */
-    --frame-color: #ede3e3;                /* lace frame: black */
+    --frame-color: #d1c3c3;                /* lace frame: black */
     --frame-ink: #000000;                  /* text inside the frame */
     --frame-accent: #500d0d;               /* names and ampersand */
 
@@ -314,8 +314,8 @@
     --soft-border: rgba(255, 255, 255, .55);/* countdown circles, cover button */
     --panel-border: rgba(0, 0, 0, .35);    /* line in the date card */
 
-    --lace-color: #ede3e3;                 /* doilies: white lace */
-    --lace-panel: #ede3e3;
+    --lace-color: #d1c3c3;                 /* doilies: white lace */
+    --lace-panel: #d1c3c3;
     --lace-ink: #000000;                   /* text on doilies: black */
 }
 
@@ -324,7 +324,7 @@ html {
 }
 
 .frame-lace {
-    stroke: #ede3e3;
+    stroke: #d1c3c3;
 }
 
 .frame {
@@ -467,14 +467,14 @@ html.opened .background-sparks {
 
 .bg-spark {
     position: absolute;
-    width: 2px;
-    height: 2px;
+    width: 1px;
+    height: 1px;
     border-radius: 50%;
     background: #fff;
     opacity: 0;
     box-shadow:
-        0 0 4px 1px rgba(255, 255, 255, .5),
-        0 0 10px 2px rgba(255, 255, 255, .2);
+        0 0 3px 1px rgba(255, 255, 255, .35),
+        0 0 6px 1px rgba(255, 255, 255, .15);
 
     animation: backgroundFloat 10s ease-in-out infinite;
 }
@@ -498,3 +498,8 @@ html.opened .background-sparks {
         opacity: .3;
     }
 }
+
+/* Remove divider between the date number and month */
+/* .bigdate .t {
+    border-left: none !important;
+} */

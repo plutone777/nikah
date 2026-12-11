@@ -54,9 +54,9 @@ document.addEventListener("DOMContentLoaded", () => {
             left: ${Math.random() * 100}%;
             top: ${Math.random() * 100}%;
             animation-delay: ${Math.random() * 8}s;
-            animation-duration: ${8 + Math.random() * 10}s;
-            --drift-x: ${(Math.random() - 0.5) * 100}px;
-            --drift-y: ${(Math.random() - 0.5) * 140}px;
+            animation-duration: ${18 + Math.random() * 12}s;
+            --drift-x: ${(Math.random() - 0.5) * 50}px;
+            --drift-y: ${(Math.random() - 0.5) * 70}px;
         `;
 
       parent.appendChild(s);
@@ -215,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </svg>`;
   }
 
-  const cards = document.querySelectorAll(".panel, .dua");
+    const cards = document.querySelectorAll(".lace-card");
 
   cards.forEach((card) => {
     const layer = document.createElement("div");
